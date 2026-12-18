@@ -4,10 +4,10 @@ python          3.12.16
 pandas          2.3.3
 matplotlib      3.10.9
 dendropy        5.0.13
-yaml            6.0.3
+yaml            6.0.5
 
 IQ-TREE         IQ-TREE 2.3.6
-MAFFT           see env/align.yaml
-datasets CLI    see env/download.yaml
+MAFFT           see envs/align.yaml
+datasets CLI    see envs/download.yaml
 
-Exact package sets: env/*.yaml (and env/*.linux-64.pin.txt when present).
+Environments: envs/*.yaml. Locks (envs/*.linux-64.pin.txt) were created after the tree was built.

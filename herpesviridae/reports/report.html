@@ -69,7 +69,7 @@ details.code .src { font-size: 12px; color: var(--ink2); margin: 4px 0 0; }
 .kpi .l { font-size: 13px; color: var(--ink2); }
 @media (max-width: 900px) { .wrap { display: block; } nav.toc { position: static; max-height: none; } }
 @media print { nav.toc { display: none; } }
-</style></head><body><div class="wrap"><nav class="toc"><ul><li class="l2" data-parent="summary"><a href="#summary">Summary</a></li><li class="l2" data-parent="genomes"><a href="#genomes">Genomes</a></li><li class="l2" data-parent="marker-genes"><a href="#marker-genes">Marker genes</a></li><li class="l2" data-parent="supermatrix"><a href="#supermatrix">Supermatrix</a></li><li class="l2" data-parent="maximum-likelihood-tree"><a href="#maximum-likelihood-tree">Maximum likelihood tree</a></li><li class="l2" data-parent="does-the-tree-agree-with-the-ictv-taxonomy"><a href="#does-the-tree-agree-with-the-ictv-taxonomy">Does the tree agree with the ICTV taxonomy?</a></li><li class="l3" data-parent="does-the-tree-agree-with-the-ictv-taxonomy"><a href="#subfamilies">Subfamilies</a></li><li class="l3" data-parent="does-the-tree-agree-with-the-ictv-taxonomy"><a href="#genera">Genera</a></li><li class="l2" data-parent="the-human-herpesviruses-linked-to-cognitive-decline-in-ageing"><a href="#the-human-herpesviruses-linked-to-cognitive-decline-in-ageing">The human herpesviruses linked to cognitive decline in ageing</a></li><li class="l2" data-parent="limits"><a href="#limits">Limits</a></li><li class="l2" data-parent="appendix"><a href="#appendix">Appendix</a></li><li class="l3" data-parent="appendix"><a href="#outputs">Outputs</a></li><li class="l3" data-parent="appendix"><a href="#software">Software</a></li><li class="l3" data-parent="appendix"><a href="#configuration">Configuration</a></li><li class="l3" data-parent="appendix"><a href="#session-info">Session info</a></li><li class="l3" data-parent="appendix"><a href="#tool-versions">Tool versions</a></li></ul></nav><main><button class="code-all">Show all code</button><h1 class="title">Phylogenetic taxonomy of Orthoherpesviridae (NCBI RefSeq)</h1><p class="subtitle">107 RefSeq viruses, 8 core genes, 7547 aligned amino-acid columns</p><p class="date">2026-11-14</p><h2 id="summary">Summary</h2>
+</style></head><body><div class="wrap"><nav class="toc"><ul><li class="l2" data-parent="summary"><a href="#summary">Summary</a></li><li class="l2" data-parent="genomes"><a href="#genomes">Genomes</a></li><li class="l2" data-parent="marker-genes"><a href="#marker-genes">Marker genes</a></li><li class="l2" data-parent="supermatrix"><a href="#supermatrix">Supermatrix</a></li><li class="l2" data-parent="maximum-likelihood-tree"><a href="#maximum-likelihood-tree">Maximum likelihood tree</a></li><li class="l2" data-parent="does-the-tree-agree-with-the-ictv-taxonomy"><a href="#does-the-tree-agree-with-the-ictv-taxonomy">Does the tree agree with the ICTV taxonomy?</a></li><li class="l3" data-parent="does-the-tree-agree-with-the-ictv-taxonomy"><a href="#subfamilies">Subfamilies</a></li><li class="l3" data-parent="does-the-tree-agree-with-the-ictv-taxonomy"><a href="#genera">Genera</a></li><li class="l2" data-parent="the-human-herpesviruses-linked-to-cognitive-decline-in-ageing"><a href="#the-human-herpesviruses-linked-to-cognitive-decline-in-ageing">The human herpesviruses linked to cognitive decline in ageing</a></li><li class="l2" data-parent="limits"><a href="#limits">Limits</a></li><li class="l2" data-parent="appendix"><a href="#appendix">Appendix</a></li><li class="l3" data-parent="appendix"><a href="#outputs">Outputs</a></li><li class="l3" data-parent="appendix"><a href="#software">Software</a></li><li class="l3" data-parent="appendix"><a href="#configuration">Configuration</a></li><li class="l3" data-parent="appendix"><a href="#session-info">Session info</a></li><li class="l3" data-parent="appendix"><a href="#tool-versions">Tool versions</a></li></ul></nav><main><button class="code-all">Show all code</button><h1 class="title">Phylogenetic taxonomy of Orthoherpesviridae (NCBI RefSeq)</h1><p class="subtitle">107 RefSeq viruses, 8 core genes, 7547 aligned amino-acid columns</p><p class="date">2026-12-18</p><h2 id="summary">Summary</h2>
 <div class="kpis"><div class="kpi"><div class="v">107</div><div class="l">viruses in the tree</div></div><div class="kpi"><div class="v">8</div><div class="l">core marker genes</div></div><div class="kpi"><div class="v">7,547</div><div class="l">alignment columns</div></div><div class="kpi"><div class="v">3/3</div><div class="l">subfamilies monophyletic</div></div><div class="kpi"><div class="v">14/15</div><div class="l">genera monophyletic</div></div></div>
 <p>This is a taxonomy-checking phylogeny, not an outbreak analysis. One RefSeq genome per virus
 was downloaded from NCBI Virus for the family <strong>Orthoherpesviridae</strong> (searched under its
@@ -379,10 +379,10 @@ relatedness than the figure alone.</p>
 </tbody>
 </table>
 <h3 id="software">Software</h3>
-<div class="tbl"><table><caption><b>Table 11.</b> Conda environments (<code>env/</code>). Snakemake builds one per rule with <code>--use-conda</code>.</caption><thead><tr><th class="">environment</th><th class="">packages</th><th class="">exact versions</th></tr></thead><tbody><tr><td class="">download</td><td class="">ncbi-datasets-cli=18, unzip</td><td class="">versions in the YAML</td></tr><tr><td class="">markers</td><td class="">python=3.12, diamond=2.1, pyyaml=6</td><td class="">versions in the YAML</td></tr><tr><td class="">align</td><td class="">mafft=7.526, trimal=1.5</td><td class="">versions in the YAML</td></tr><tr><td class="">tree</td><td class="">iqtree=2.3</td><td class="">versions in the YAML</td></tr><tr><td class="">report</td><td class="">python=3.12, pandas=2.3, numpy=2.3, matplotlib-base=3.10, markdown=3.9, biopython=1.85, dendropy=5.0, pyyaml=6</td><td class="">versions in the YAML</td></tr></tbody></table></div>
+<div class="tbl"><table><caption><b>Table 11.</b> Conda environments (<code>envs/</code>). Snakemake builds one per rule with <code>--use-conda</code>.</caption><thead><tr><th class="">environment</th><th class="">packages</th><th class="">exact versions</th></tr></thead><tbody><tr><td class="">download</td><td class="">ncbi-datasets-cli=18, unzip</td><td class="">envs/download.linux-64.pin.txt</td></tr><tr><td class="">markers</td><td class="">python=3.12, diamond=2.1, pyyaml=6</td><td class="">envs/markers.linux-64.pin.txt</td></tr><tr><td class="">align</td><td class="">mafft=7.526, trimal=1.5</td><td class="">envs/align.linux-64.pin.txt</td></tr><tr><td class="">tree</td><td class="">iqtree=2.3</td><td class="">envs/tree.linux-64.pin.txt</td></tr><tr><td class="">report</td><td class="">python=3.12, pandas=2.3, numpy=2.3, matplotlib-base=3.10, markdown=3.9, biopython=1.85, dendropy=5.0, pyyaml=6</td><td class="">envs/report.linux-64.pin.txt</td></tr></tbody></table></div>
 <h3 id="configuration">Configuration</h3>
 <details><summary>Show config.yaml</summary><pre><code class="yaml"># Parameters for the Orthoherpesviridae phylogenetic taxonomy analysis.
-# Paths are relative to the project root (viral_phylogeny/).
+# Paths are relative to the project root (herpesviridae/).
 
 dataset: herpesviridae-refseq
 title: &quot;Phylogenetic taxonomy of Orthoherpesviridae (NCBI RefSeq)&quot;
@@ -461,8 +461,8 @@ colors:
 <details><summary>Show Snakefile</summary><pre><code class="python"># Phylogenetic taxonomy of Orthoherpesviridae from NCBI RefSeq genomes.
 # Final target: reports/report.html.
 #   snakemake --cores 6                 # with locally installed tools
-#   snakemake --cores 6 --use-conda     # with the environments in env/
-# Run from the project root (viral_phylogeny/). Parameters: config/config.yaml.
+#   snakemake --cores 6 --use-conda     # with the environments in envs/
+# Run from the project root (herpesviridae/). Parameters: config/config.yaml.
 #
 # download -&gt; metadata
 #          -&gt; queries -&gt; homology -&gt; orthologs -&gt; align (per marker) -&gt; concat -&gt; tree
@@ -502,9 +502,9 @@ rule download:
     log:
         &quot;logs/download.log&quot;,
     conda:
-        &quot;env/download.yaml&quot;
+        &quot;envs/download.yaml&quot;
     shell:
-        &quot;bash scripts/download.sh {params.taxon:q} {params.include} {params.refseq} &quot;
+        &quot;bash ../scripts/phylogeny/download.sh {params.taxon:q} {params.include} {params.refseq} &quot;
         &quot;{params.out_dir} &gt; {log} 2&gt;&amp;1&quot;
 
 
@@ -512,16 +512,16 @@ rule metadata:
     &quot;&quot;&quot;Genome table with the ICTV ranks (subfamily, genus, species) of every virus.&quot;&quot;&quot;
     input:
         report=f&quot;{NCBI}/data_report.jsonl&quot;,
-        script=&quot;scripts/metadata.py&quot;,
-        lib=&quot;scripts/vphylo.py&quot;,
+        script=&quot;../scripts/phylogeny/metadata.py&quot;,
+        lib=&quot;../scripts/phylogeny/vphylo.py&quot;,
     output:
         f&quot;{RESULTS}/taxa_metadata.csv&quot;,
     log:
         &quot;logs/metadata.log&quot;,
     conda:
-        &quot;env/markers.yaml&quot;
+        &quot;envs/markers.yaml&quot;
     shell:
-        &quot;python scripts/metadata.py {input.report} {output} &gt; {log} 2&gt;&amp;1&quot;
+        &quot;python ../scripts/phylogeny/metadata.py {input.report} {output} &gt; {log} 2&gt;&amp;1&quot;
 
 
 rule queries:
@@ -529,16 +529,16 @@ rule queries:
     input:
         faa=f&quot;{NCBI}/protein.faa&quot;,
         config=&quot;config/config.yaml&quot;,
-        script=&quot;scripts/extract_queries.py&quot;,
-        lib=&quot;scripts/vphylo.py&quot;,
+        script=&quot;../scripts/phylogeny/extract_queries.py&quot;,
+        lib=&quot;../scripts/phylogeny/vphylo.py&quot;,
     output:
         f&quot;{DATA}/markers/queries.faa&quot;,
     log:
         &quot;logs/queries.log&quot;,
     conda:
-        &quot;env/markers.yaml&quot;
+        &quot;envs/markers.yaml&quot;
     shell:
-        &quot;python scripts/extract_queries.py {input.config} {input.faa} {output} &gt; {log} 2&gt;&amp;1&quot;
+        &quot;python ../scripts/phylogeny/extract_queries.py {input.config} {input.faa} {output} &gt; {log} 2&gt;&amp;1&quot;
 
 
 rule annotation_check:
@@ -546,16 +546,16 @@ rule annotation_check:
     input:
         faa=f&quot;{NCBI}/protein.faa&quot;,
         config=&quot;config/config.yaml&quot;,
-        script=&quot;scripts/annotation_check.py&quot;,
-        lib=&quot;scripts/vphylo.py&quot;,
+        script=&quot;../scripts/phylogeny/annotation_check.py&quot;,
+        lib=&quot;../scripts/phylogeny/vphylo.py&quot;,
     output:
         f&quot;{RESULTS}/annotation_check.csv&quot;,
     log:
         &quot;logs/annotation_check.log&quot;,
     conda:
-        &quot;env/markers.yaml&quot;
+        &quot;envs/markers.yaml&quot;
     shell:
-        &quot;python scripts/annotation_check.py {input.config} {input.faa} {output} &gt; {log} 2&gt;&amp;1&quot;
+        &quot;python ../scripts/phylogeny/annotation_check.py {input.config} {input.faa} {output} &gt; {log} 2&gt;&amp;1&quot;
 
 
 rule homology:
@@ -563,7 +563,7 @@ rule homology:
     input:
         queries=f&quot;{DATA}/markers/queries.faa&quot;,
         faa=f&quot;{NCBI}/protein.faa&quot;,
-        script=&quot;scripts/homology.sh&quot;,
+        script=&quot;../scripts/phylogeny/homology.sh&quot;,
     output:
         f&quot;{RESULTS}/diamond_hits.tsv&quot;,
     params:
@@ -572,9 +572,9 @@ rule homology:
     log:
         &quot;logs/homology.log&quot;,
     conda:
-        &quot;env/markers.yaml&quot;
+        &quot;envs/markers.yaml&quot;
     shell:
-        &quot;bash scripts/homology.sh {input.queries} {input.faa} {output} &quot;
+        &quot;bash ../scripts/phylogeny/homology.sh {input.queries} {input.faa} {output} &quot;
         &quot;{params.evalue} {params.sensitivity} &gt; {log} 2&gt;&amp;1&quot;
 
 
@@ -584,8 +584,8 @@ rule orthologs:
         faa=f&quot;{NCBI}/protein.faa&quot;,
         hits=f&quot;{RESULTS}/diamond_hits.tsv&quot;,
         config=&quot;config/config.yaml&quot;,
-        script=&quot;scripts/select_orthologs.py&quot;,
-        lib=&quot;scripts/vphylo.py&quot;,
+        script=&quot;../scripts/phylogeny/select_orthologs.py&quot;,
+        lib=&quot;../scripts/phylogeny/vphylo.py&quot;,
     output:
         fastas=expand(f&quot;{DATA}/markers/{{marker}}.faa&quot;, marker=MARKERS),
         coverage=f&quot;{RESULTS}/marker_coverage.csv&quot;,
@@ -595,9 +595,9 @@ rule orthologs:
     log:
         &quot;logs/orthologs.log&quot;,
     conda:
-        &quot;env/markers.yaml&quot;
+        &quot;envs/markers.yaml&quot;
     shell:
-        &quot;python scripts/select_orthologs.py {input.config} {input.faa} {input.hits} &quot;
+        &quot;python ../scripts/phylogeny/select_orthologs.py {input.config} {input.faa} {input.hits} &quot;
         &quot;{params.out_dir} {output.coverage} {output.presence} &gt; {log} 2&gt;&amp;1&quot;
 
 
@@ -605,7 +605,7 @@ rule align:
     &quot;&quot;&quot;MAFFT alignment + trimAl column trimming, one marker at a time.&quot;&quot;&quot;
     input:
         faa=f&quot;{DATA}/markers/{{marker}}.faa&quot;,
-        script=&quot;scripts/align.sh&quot;,
+        script=&quot;../scripts/phylogeny/align.sh&quot;,
     output:
         aln=f&quot;{DATA}/aligned/{{marker}}.aln.faa&quot;,
         trimmed=f&quot;{DATA}/trimmed/{{marker}}.trim.faa&quot;,
@@ -615,9 +615,9 @@ rule align:
     log:
         &quot;logs/align_{marker}.log&quot;,
     conda:
-        &quot;env/align.yaml&quot;
+        &quot;envs/align.yaml&quot;
     shell:
-        &quot;bash scripts/align.sh {input.faa} {output.aln} {output.trimmed} &quot;
+        &quot;bash ../scripts/phylogeny/align.sh {input.faa} {output.aln} {output.trimmed} &quot;
         &quot;{params.gap_threshold} {threads} &gt; {log} 2&gt;&amp;1&quot;
 
 
@@ -626,8 +626,8 @@ rule concat:
     input:
         trimmed=expand(f&quot;{DATA}/trimmed/{{marker}}.trim.faa&quot;, marker=MARKERS),
         config=&quot;config/config.yaml&quot;,
-        script=&quot;scripts/concat.py&quot;,
-        lib=&quot;scripts/vphylo.py&quot;,
+        script=&quot;../scripts/phylogeny/concat.py&quot;,
+        lib=&quot;../scripts/phylogeny/vphylo.py&quot;,
     output:
         matrix=f&quot;{DATA}/supermatrix.fasta&quot;,
         partitions=f&quot;{DATA}/partitions.nex&quot;,
@@ -635,9 +635,9 @@ rule concat:
     log:
         &quot;logs/concat.log&quot;,
     conda:
-        &quot;env/markers.yaml&quot;
+        &quot;envs/markers.yaml&quot;
     shell:
-        &quot;python scripts/concat.py {input.config} {output.matrix} {output.partitions} &quot;
+        &quot;python ../scripts/phylogeny/concat.py {input.config} {output.matrix} {output.partitions} &quot;
         &quot;{output.stats} {input.trimmed} &gt; {log} 2&gt;&amp;1&quot;
 
 
@@ -659,7 +659,7 @@ rule tree:
     log:
         &quot;logs/tree.log&quot;,
     conda:
-        &quot;env/tree.yaml&quot;
+        &quot;envs/tree.yaml&quot;
     shell:
         &quot;iqtree2 -s {input.matrix} -p {input.partitions} --prefix {params.prefix} &quot;
         &quot;-B {params.ufboot} --alrt {params.alrt} -T {threads} --seed {params.seed} &quot;
@@ -672,8 +672,8 @@ rule taxonomy:
         treefile=f&quot;{TREE_PREFIX}.treefile&quot;,
         metadata=f&quot;{RESULTS}/taxa_metadata.csv&quot;,
         config=&quot;config/config.yaml&quot;,
-        script=&quot;scripts/taxonomy_check.py&quot;,
-        lib=&quot;scripts/vphylo.py&quot;,
+        script=&quot;../scripts/phylogeny/taxonomy_check.py&quot;,
+        lib=&quot;../scripts/phylogeny/vphylo.py&quot;,
     output:
         subfamily=f&quot;{RESULTS}/monophyly_subfamily.csv&quot;,
         genus=f&quot;{RESULTS}/monophyly_genus.csv&quot;,
@@ -683,9 +683,9 @@ rule taxonomy:
     log:
         &quot;logs/taxonomy.log&quot;,
     conda:
-        &quot;env/report.yaml&quot;
+        &quot;envs/report.yaml&quot;
     shell:
-        &quot;python scripts/taxonomy_check.py {input.config} {input.treefile} {input.metadata} &quot;
+        &quot;python ../scripts/phylogeny/taxonomy_check.py {input.config} {input.treefile} {input.metadata} &quot;
         &quot;{output.subfamily} {output.genus} {output.humans} {output.rooted} {output.summary} &quot;
         &quot;&gt; {log} 2&gt;&amp;1&quot;
 
@@ -697,8 +697,8 @@ rule plots:
         metadata=f&quot;{RESULTS}/taxa_metadata.csv&quot;,
         coverage=f&quot;{RESULTS}/marker_coverage.csv&quot;,
         config=&quot;config/config.yaml&quot;,
-        script=&quot;scripts/plot_tree.py&quot;,
-        lib=&quot;scripts/vphylo.py&quot;,
+        script=&quot;../scripts/phylogeny/plot_tree.py&quot;,
+        lib=&quot;../scripts/phylogeny/vphylo.py&quot;,
     output:
         expand(f&quot;{PLOTS}/{{fig}}.{{ext}}&quot;, fig=FIGURES, ext=[&quot;png&quot;, &quot;pdf&quot;]),
     params:
@@ -706,9 +706,9 @@ rule plots:
     log:
         &quot;logs/plots.log&quot;,
     conda:
-        &quot;env/report.yaml&quot;
+        &quot;envs/report.yaml&quot;
     shell:
-        &quot;python scripts/plot_tree.py {input.config} {input.rooted} {input.metadata} &quot;
+        &quot;python ../scripts/phylogeny/plot_tree.py {input.config} {input.rooted} {input.metadata} &quot;
         &quot;{input.coverage} {params.plots_dir} &gt; {log} 2&gt;&amp;1&quot;
 
 
@@ -720,17 +720,17 @@ rule report:
         summary=f&quot;{RESULTS}/taxonomy_summary.csv&quot;,
         iqtree=f&quot;{TREE_PREFIX}.iqtree&quot;,
         config=&quot;config/config.yaml&quot;,
-        script=&quot;scripts/report.py&quot;,
-        helper=&quot;scripts/html_report.py&quot;,
+        script=&quot;../scripts/phylogeny/report.py&quot;,
+        helper=&quot;../scripts/html_report.py&quot;,
     output:
         html=f&quot;{REPORTS}/report.html&quot;,
         versions=f&quot;{REPORTS}/versions.txt&quot;,
     log:
         &quot;logs/report.log&quot;,
     conda:
-        &quot;env/report.yaml&quot;
+        &quot;envs/report.yaml&quot;
     shell:
-        &quot;python scripts/report.py {input.config} {output.html} {output.versions} &gt; {log} 2&gt;&amp;1&quot;</code></pre></details>
+        &quot;python ../scripts/phylogeny/report.py {input.config} {output.html} {output.versions} &gt; {log} 2&gt;&amp;1&quot;</code></pre></details>
 <h3 id="session-info">Session info</h3>
 <p>No session information was recorded.</p>
 <h3 id="tool-versions">Tool versions</h3>
@@ -740,13 +740,13 @@ python          3.12.16
 pandas          2.3.3
 matplotlib      3.10.9
 dendropy        5.0.13
-yaml            6.0.3
+yaml            6.0.5
 
 IQ-TREE         IQ-TREE 2.3.6
-MAFFT           see env/align.yaml
-datasets CLI    see env/download.yaml
+MAFFT           see envs/align.yaml
+datasets CLI    see envs/download.yaml
 
-Exact package sets: env/*.yaml (and env/*.linux-64.pin.txt when present).</code></pre></details></main></div><script>
+Environments: envs/*.yaml. Locks (envs/*.linux-64.pin.txt) were created after the tree was built.</code></pre></details></main></div><script>
 (function () {
   const links = Array.from(document.querySelectorAll('nav.toc a'));
   const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));

@@ -12,7 +12,8 @@ import sys
 import pandas as pd
 import yaml
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Shared report module: scripts/html_report.py
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from html_report import Report  # noqa: E402
 
 
@@ -56,11 +57,11 @@ def write_versions(path, config, iqtree_path):
         f"dendropy        {dendropy.__version__}",
         f"yaml            {yaml.__version__}",
         "",
-        f"IQ-TREE         {grep_first(iqtree_path, r'IQ-TREE [0-9][^ ]*') or 'see env/tree.yaml'}",
-        f"MAFFT           {grep_first('logs/align_UL30_polymerase.log', r'MAFFT v[0-9.]+') or 'see env/align.yaml'}",
-        f"datasets CLI    {grep_first('logs/download.log', r'datasets version:.*') or 'see env/download.yaml'}",
+        f"IQ-TREE         {grep_first(iqtree_path, r'IQ-TREE [0-9][^ ]*') or 'see envs/tree.yaml'}",
+        f"MAFFT           {grep_first('logs/align_UL30_polymerase.log', r'MAFFT v[0-9.]+') or 'see envs/align.yaml'}",
+        f"datasets CLI    {grep_first('logs/download.log', r'datasets version:.*') or 'see envs/download.yaml'}",
         "",
-        "Exact package sets: env/*.yaml (and env/*.linux-64.pin.txt when present).",
+        "Environments: envs/*.yaml. Locks (envs/*.linux-64.pin.txt) were created after the tree was built.",
     ]
     with open(path, "w") as out:
         out.write("\n".join(lines) + "\n")
@@ -103,7 +104,7 @@ def main(config_path, out_html, out_versions):
         config["title"],
         subtitle=(f"{n_tips} RefSeq viruses, {len(markers)} core genes, "
                   f"{n_cols} aligned amino-acid columns"),
-        code_files=["scripts/plot_tree.py"],
+        code_files=["../scripts/phylogeny/plot_tree.py"],
     )
 
     r.h2("Summary")
@@ -314,7 +315,7 @@ def main(config_path, out_html, out_versions):
             (f"{P}/", "figures (PNG + PDF)"),
             (f"{REP}/report.html", "this report"),
         ],
-        env_files=[f"env/{n}.yaml" for n in
+        env_files=[f"envs/{n}.yaml" for n in
                    ("download", "markers", "align", "tree", "report")],
         config_files=["config/config.yaml", "Snakefile"],
         session_file=None,

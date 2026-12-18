@@ -1,4 +1,4 @@
-# Genome download from NCBI Virus (scripts/download.sh)
+# Genome download from NCBI Virus (scripts/phylogeny/download.sh)
 name: download
 channels:
   - conda-forge

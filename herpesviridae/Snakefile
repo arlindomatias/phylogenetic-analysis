@@ -1,8 +1,8 @@
 # Phylogenetic taxonomy of Orthoherpesviridae from NCBI RefSeq genomes.
 # Final target: reports/report.html.
 #   snakemake --cores 6                 # with locally installed tools
-#   snakemake --cores 6 --use-conda     # with the environments in env/
-# Run from the project root (viral_phylogeny/). Parameters: config/config.yaml.
+#   snakemake --cores 6 --use-conda     # with the environments in envs/
+# Run from the project root (herpesviridae/). Parameters: config/config.yaml.
 #
 # download -> metadata
 #          -> queries -> homology -> orthologs -> align (per marker) -> concat -> tree
@@ -42,9 +42,9 @@ rule download:
     log:
         "logs/download.log",
     conda:
-        "env/download.yaml"
+        "envs/download.yaml"
     shell:
-        "bash scripts/download.sh {params.taxon:q} {params.include} {params.refseq} "
+        "bash ../scripts/phylogeny/download.sh {params.taxon:q} {params.include} {params.refseq} "
         "{params.out_dir} > {log} 2>&1"
 
 
@@ -52,16 +52,16 @@ rule metadata:
     """Genome table with the ICTV ranks (subfamily, genus, species) of every virus."""
     input:
         report=f"{NCBI}/data_report.jsonl",
-        script="scripts/metadata.py",
-        lib="scripts/vphylo.py",
+        script="../scripts/phylogeny/metadata.py",
+        lib="../scripts/phylogeny/vphylo.py",
     output:
         f"{RESULTS}/taxa_metadata.csv",
     log:
         "logs/metadata.log",
     conda:
-        "env/markers.yaml"
+        "envs/markers.yaml"
     shell:
-        "python scripts/metadata.py {input.report} {output} > {log} 2>&1"
+        "python ../scripts/phylogeny/metadata.py {input.report} {output} > {log} 2>&1"
 
 
 rule queries:
@@ -69,16 +69,16 @@ rule queries:
     input:
         faa=f"{NCBI}/protein.faa",
         config="config/config.yaml",
-        script="scripts/extract_queries.py",
-        lib="scripts/vphylo.py",
+        script="../scripts/phylogeny/extract_queries.py",
+        lib="../scripts/phylogeny/vphylo.py",
     output:
         f"{DATA}/markers/queries.faa",
     log:
         "logs/queries.log",
     conda:
-        "env/markers.yaml"
+        "envs/markers.yaml"
     shell:
-        "python scripts/extract_queries.py {input.config} {input.faa} {output} > {log} 2>&1"
+        "python ../scripts/phylogeny/extract_queries.py {input.config} {input.faa} {output} > {log} 2>&1"
 
 
 rule annotation_check:
@@ -86,16 +86,16 @@ rule annotation_check:
     input:
         faa=f"{NCBI}/protein.faa",
         config="config/config.yaml",
-        script="scripts/annotation_check.py",
-        lib="scripts/vphylo.py",
+        script="../scripts/phylogeny/annotation_check.py",
+        lib="../scripts/phylogeny/vphylo.py",
     output:
         f"{RESULTS}/annotation_check.csv",
     log:
         "logs/annotation_check.log",
     conda:
-        "env/markers.yaml"
+        "envs/markers.yaml"
     shell:
-        "python scripts/annotation_check.py {input.config} {input.faa} {output} > {log} 2>&1"
+        "python ../scripts/phylogeny/annotation_check.py {input.config} {input.faa} {output} > {log} 2>&1"
 
 
 rule homology:
@@ -103,7 +103,7 @@ rule homology:
     input:
         queries=f"{DATA}/markers/queries.faa",
         faa=f"{NCBI}/protein.faa",
-        script="scripts/homology.sh",
+        script="../scripts/phylogeny/homology.sh",
     output:
         f"{RESULTS}/diamond_hits.tsv",
     params:
@@ -112,9 +112,9 @@ rule homology:
     log:
         "logs/homology.log",
     conda:
-        "env/markers.yaml"
+        "envs/markers.yaml"
     shell:
-        "bash scripts/homology.sh {input.queries} {input.faa} {output} "
+        "bash ../scripts/phylogeny/homology.sh {input.queries} {input.faa} {output} "
         "{params.evalue} {params.sensitivity} > {log} 2>&1"
 
 
@@ -124,8 +124,8 @@ rule orthologs:
         faa=f"{NCBI}/protein.faa",
         hits=f"{RESULTS}/diamond_hits.tsv",
         config="config/config.yaml",
-        script="scripts/select_orthologs.py",
-        lib="scripts/vphylo.py",
+        script="../scripts/phylogeny/select_orthologs.py",
+        lib="../scripts/phylogeny/vphylo.py",
     output:
         fastas=expand(f"{DATA}/markers/{{marker}}.faa", marker=MARKERS),
         coverage=f"{RESULTS}/marker_coverage.csv",
@@ -135,9 +135,9 @@ rule orthologs:
     log:
         "logs/orthologs.log",
     conda:
-        "env/markers.yaml"
+        "envs/markers.yaml"
     shell:
-        "python scripts/select_orthologs.py {input.config} {input.faa} {input.hits} "
+        "python ../scripts/phylogeny/select_orthologs.py {input.config} {input.faa} {input.hits} "
         "{params.out_dir} {output.coverage} {output.presence} > {log} 2>&1"
 
 
@@ -145,7 +145,7 @@ rule align:
     """MAFFT alignment + trimAl column trimming, one marker at a time."""
     input:
         faa=f"{DATA}/markers/{{marker}}.faa",
-        script="scripts/align.sh",
+        script="../scripts/phylogeny/align.sh",
     output:
         aln=f"{DATA}/aligned/{{marker}}.aln.faa",
         trimmed=f"{DATA}/trimmed/{{marker}}.trim.faa",
@@ -155,9 +155,9 @@ rule align:
     log:
         "logs/align_{marker}.log",
     conda:
-        "env/align.yaml"
+        "envs/align.yaml"
     shell:
-        "bash scripts/align.sh {input.faa} {output.aln} {output.trimmed} "
+        "bash ../scripts/phylogeny/align.sh {input.faa} {output.aln} {output.trimmed} "
         "{params.gap_threshold} {threads} > {log} 2>&1"
 
 
@@ -166,8 +166,8 @@ rule concat:
     input:
         trimmed=expand(f"{DATA}/trimmed/{{marker}}.trim.faa", marker=MARKERS),
         config="config/config.yaml",
-        script="scripts/concat.py",
-        lib="scripts/vphylo.py",
+        script="../scripts/phylogeny/concat.py",
+        lib="../scripts/phylogeny/vphylo.py",
     output:
         matrix=f"{DATA}/supermatrix.fasta",
         partitions=f"{DATA}/partitions.nex",
@@ -175,9 +175,9 @@ rule concat:
     log:
         "logs/concat.log",
     conda:
-        "env/markers.yaml"
+        "envs/markers.yaml"
     shell:
-        "python scripts/concat.py {input.config} {output.matrix} {output.partitions} "
+        "python ../scripts/phylogeny/concat.py {input.config} {output.matrix} {output.partitions} "
         "{output.stats} {input.trimmed} > {log} 2>&1"
 
 
@@ -199,7 +199,7 @@ rule tree:
     log:
         "logs/tree.log",
     conda:
-        "env/tree.yaml"
+        "envs/tree.yaml"
     shell:
         "iqtree2 -s {input.matrix} -p {input.partitions} --prefix {params.prefix} "
         "-B {params.ufboot} --alrt {params.alrt} -T {threads} --seed {params.seed} "
@@ -212,8 +212,8 @@ rule taxonomy:
         treefile=f"{TREE_PREFIX}.treefile",
         metadata=f"{RESULTS}/taxa_metadata.csv",
         config="config/config.yaml",
-        script="scripts/taxonomy_check.py",
-        lib="scripts/vphylo.py",
+        script="../scripts/phylogeny/taxonomy_check.py",
+        lib="../scripts/phylogeny/vphylo.py",
     output:
         subfamily=f"{RESULTS}/monophyly_subfamily.csv",
         genus=f"{RESULTS}/monophyly_genus.csv",
@@ -223,9 +223,9 @@ rule taxonomy:
     log:
         "logs/taxonomy.log",
     conda:
-        "env/report.yaml"
+        "envs/report.yaml"
     shell:
-        "python scripts/taxonomy_check.py {input.config} {input.treefile} {input.metadata} "
+        "python ../scripts/phylogeny/taxonomy_check.py {input.config} {input.treefile} {input.metadata} "
         "{output.subfamily} {output.genus} {output.humans} {output.rooted} {output.summary} "
         "> {log} 2>&1"
 
@@ -237,8 +237,8 @@ rule plots:
         metadata=f"{RESULTS}/taxa_metadata.csv",
         coverage=f"{RESULTS}/marker_coverage.csv",
         config="config/config.yaml",
-        script="scripts/plot_tree.py",
-        lib="scripts/vphylo.py",
+        script="../scripts/phylogeny/plot_tree.py",
+        lib="../scripts/phylogeny/vphylo.py",
     output:
         expand(f"{PLOTS}/{{fig}}.{{ext}}", fig=FIGURES, ext=["png", "pdf"]),
     params:
@@ -246,9 +246,9 @@ rule plots:
     log:
         "logs/plots.log",
     conda:
-        "env/report.yaml"
+        "envs/report.yaml"
     shell:
-        "python scripts/plot_tree.py {input.config} {input.rooted} {input.metadata} "
+        "python ../scripts/phylogeny/plot_tree.py {input.config} {input.rooted} {input.metadata} "
         "{input.coverage} {params.plots_dir} > {log} 2>&1"
 
 
@@ -260,14 +260,14 @@ rule report:
         summary=f"{RESULTS}/taxonomy_summary.csv",
         iqtree=f"{TREE_PREFIX}.iqtree",
         config="config/config.yaml",
-        script="scripts/report.py",
-        helper="scripts/html_report.py",
+        script="../scripts/phylogeny/report.py",
+        helper="../scripts/html_report.py",
     output:
         html=f"{REPORTS}/report.html",
         versions=f"{REPORTS}/versions.txt",
     log:
         "logs/report.log",
     conda:
-        "env/report.yaml"
+        "envs/report.yaml"
     shell:
-        "python scripts/report.py {input.config} {output.html} {output.versions} > {log} 2>&1"
+        "python ../scripts/phylogeny/report.py {input.config} {output.html} {output.versions} > {log} 2>&1"

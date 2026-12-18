@@ -10,6 +10,8 @@ it? The answer, for this dataset, is that the three subfamilies are recovered as
 support, most genera are monophyletic, and the five viruses of interest are spread across all three
 subfamilies rather than forming a group of their own.
 
+**Report:** [arlindomatias.github.io/phylogenetic-analysis/herpesviridae/reports/report.html](https://arlindomatias.github.io/phylogenetic-analysis/herpesviridae/reports/report.html)
+
 ## Pipeline
 
 ```
@@ -36,7 +38,7 @@ snakemake --cores 6 --use-conda      # everything, from download to reports/repo
 snakemake --cores 6 -n               # dry run
 ```
 
-The only input is the network: `scripts/download.sh` fetches the data from NCBI Virus with the
+The only input is the network: `../scripts/phylogeny/download.sh` fetches the data from NCBI Virus with the
 `datasets` CLI. All parameters are in `config/config.yaml`.
 
 ## Layout
@@ -45,13 +47,15 @@ The only input is the network: `scripts/download.sh` fetches the data from NCBI 
 herpesviridae/
 ├── Snakefile                 # download → … → report (target of rule all)
 ├── config/config.yaml        # taxon, marker genes, thresholds, model, highlighted viruses, colors
-├── env/                      # one conda environment per rule (--use-conda)
-├── scripts/                  # all code (bash for I/O, python for analysis and figures)
+├── envs/                     # one conda environment per rule (--use-conda), with locks
 ├── data/                     # download, marker FASTAs, alignments, supermatrix (not versioned)
 ├── results/                  # tables, DIAMOND hits, tree files, monophyly tests
 ├── plots/                    # figures (PNG + PDF)
 └── reports/report.html       # self-contained report
 ```
+
+The code is in [`../scripts/phylogeny/`](../scripts/phylogeny) (bash for I/O, Python for analysis and figures). The locks in `envs/`
+were created on 2026-12-18, after the tree was built (with IQ-TREE 2.3.6, the version in the lock).
 
 ## Data
 

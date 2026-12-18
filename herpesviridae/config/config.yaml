@@ -1,5 +1,5 @@
 # Parameters for the Orthoherpesviridae phylogenetic taxonomy analysis.
-# Paths are relative to the project root (viral_phylogeny/).
+# Paths are relative to the project root (herpesviridae/).
 
 dataset: herpesviridae-refseq
 title: "Phylogenetic taxonomy of Orthoherpesviridae (NCBI RefSeq)"
