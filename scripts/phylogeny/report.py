@@ -116,24 +116,20 @@ def main(config_path, out_html, out_versions):
         (str(summary.get("genera monophyletic", "")), "genera monophyletic"),
     ])
     r.md(f"""
-        This is a taxonomy-checking phylogeny, not an outbreak analysis. One RefSeq genome per virus
-        was downloaded from NCBI Virus for the family **Orthoherpesviridae** (searched under its
-        former name *Herpesviridae*), the orthologues of {len(markers)} core herpesvirus genes were
-        found by homology to the HSV-1 reference, aligned, trimmed, concatenated into a partitioned
-        supermatrix and used to infer a maximum likelihood tree. Every ICTV subfamily and genus was
-        then tested for monophyly against that tree.
+        * The classical subdivision holds up: **{len(sub_ok)} of {len(sub_ok) + len(sub_bad)} subfamilies** are clades.
+        * **{len(gen_ok)} of {len(gen_test)} genera** with two or more sampled viruses are clades too.
+          {plural(len(gen_single), 'genus', 'genera')} represented by a single virus and cannot be tested.
+        * {len(highlighted)} viruses with a published link to cognitive decline are in the tree.
+          The phylogeny says nothing about causation.
 
-        The headline result is that the classical subdivision of the family holds up:
-        **{len(sub_ok)} of {len(sub_ok) + len(sub_bad)} subfamilies** come out as clades, and
-        **{len(gen_ok)} of {len(gen_test)} genera** with two or more sampled viruses do as well
-        ({plural(len(gen_single), 'genus', 'genera')} represented by a single virus here and cannot
-        be tested).
+        This is a taxonomy-checking phylogeny, not an outbreak analysis. The steps were:
 
-        The family also contains the viruses with the strongest published link to cognitive decline in
-        ageing, and {len(highlighted)} of them are in this tree: HSV-1 (the herpes–Alzheimer
-        hypothesis), VZV, HCMV, EBV and HHV-6A. They are marked in the tree figure and discussed in
-        their own section. The phylogeny says nothing about causation; it places those five viruses
-        among their relatives, which is what a taxonomy analysis can legitimately contribute.
+        1. Download one RefSeq genome per virus from NCBI Virus for **Orthoherpesviridae**.
+           The search used the former name, *Herpesviridae*.
+        2. Find the orthologues of {len(markers)} core genes by homology to the HSV-1 reference.
+        3. Align, trim and concatenate them into a partitioned supermatrix.
+        4. Infer a maximum likelihood tree.
+        5. Test every ICTV subfamily and genus for monophyly against that tree.
     """)
 
     r.h2("Genomes")
@@ -142,83 +138,94 @@ def main(config_path, out_html, out_versions):
                        median_genome_kb=("genome_length", lambda s: round(s.median() / 1000, 1)))
                   .reset_index())
     r.md(f"""
-        The download is the RefSeq reference set of the family: **{len(meta)} genomes** covering
-        {meta['organism'].nunique()} viruses and {meta['genus'].nunique()} genera, from
-        {meta['host'].nunique()} host species. RefSeq keeps one curated genome per virus, so the
-        sample is non-redundant by construction — the right starting point for a taxonomic question,
-        and the reason this project does not need to filter by sequence quality.
+        The download is the RefSeq reference set of the family:
+
+        * **{len(meta)} genomes** of {meta['organism'].nunique()} viruses.
+        * {meta['genus'].nunique()} genera, from {meta['host'].nunique()} host species.
+
+        RefSeq keeps one curated genome per virus, so the sample is non-redundant by construction.
+        That suits a taxonomic question. No filter by sequence quality was needed.
     """)
     r.table(counts, "RefSeq genomes per subfamily.")
     r.figure(f"{P}/genome_size_by_subfamily.png",
-             "Genome size by subfamily. Betaherpesvirinae (which includes HCMV and HHV-6A) hold the "
-             "largest genomes of the family. The five viruses linked to cognitive decline are "
-             "labelled.")
+             "Genome size by subfamily. Betaherpesvirinae hold the "
+             "largest genomes of the family. HCMV and HHV-6A belong to it. Labels mark the five "
+             "viruses linked to cognitive decline.")
     r.table(meta[["organism", "accession", "subfamily", "genus", "host", "genome_length"]],
             "All downloaded genomes.", collapsed=True, max_rows=len(meta))
 
     r.h2("Marker genes")
     r.md(f"""
-        RefSeq protein names are not consistent across this family. Taking the product name of each
-        HSV-1 query and counting the viruses that annotate a protein under exactly that name gives
-        a median of **{annot['pct_taxa'].median():.0f}% of the viruses** per marker (range
-        {annot['pct_taxa'].min():.0f}–{annot['pct_taxa'].max():.0f}%), against
-        {coverage['pct_taxa'].min():.0f}–{coverage['pct_taxa'].max():.0f}% recovered by homology.
-        So orthologues were **not** taken from the annotation text. Instead the {len(markers)} HSV-1 core proteins listed below were used as DIAMOND
-        blastp queries against every protein of the family, and the best hit per virus passing
-        an identity floor of {config['homology']['min_identity']}% and a query coverage floor of
-        {config['homology']['min_query_coverage']}% was kept. When one protein was the best hit of
-        two markers in the same virus, it was assigned only to the higher-scoring marker, so no
-        sequence enters the supermatrix twice.
+        Orthologues were found by homology, **not** by annotation text.
+        RefSeq protein names are not consistent across this family.
 
-        Median identity to the query drops to around 26–30% for most markers, which is expected:
-        the three subfamilies have been diverging for roughly 400 million years. That is also why
-        UL26 (capsid maturation protease) was dropped from the set — its homologues align with the
-        HSV-1 query only over the protease domain and failed the coverage floor in most beta- and
-        gammaherpesviruses.
+        | Method | Viruses recovered per marker |
+        |---|---|
+        | Exact HSV-1 product name | median **{annot['pct_taxa'].median():.0f}%**, range {annot['pct_taxa'].min():.0f} to {annot['pct_taxa'].max():.0f}% |
+        | Homology | {coverage['pct_taxa'].min():.0f} to {coverage['pct_taxa'].max():.0f}% |
+
+        The {len(markers)} HSV-1 core proteins listed below were DIAMOND blastp queries against every protein of the family.
+
+        * The best hit per virus was kept.
+        * Identity had to be at least {config['homology']['min_identity']}%.
+        * Query coverage had to be at least {config['homology']['min_query_coverage']}%.
+        * A protein that was the best hit of two markers went only to the higher-scoring one.
+          No sequence enters the supermatrix twice.
+
+        Median identity to the query drops to around 26 to 30% for most markers. This is expected.
+        The three subfamilies have diverged for roughly 400 million years.
+        That age is background knowledge. This analysis did not estimate it.
+
+        UL26, the capsid maturation protease, was dropped for the same reason.
+        Its homologues align with the HSV-1 query only over the protease domain.
+        They failed the coverage floor in most beta- and gammaherpesviruses.
     """)
     r.figure(f"{P}/marker_coverage.png",
              "Left: number of viruses in which each marker was recovered. Right: median amino-acid "
              "identity of those orthologues to the HSV-1 query.")
     r.table(coverage, "Marker genes, HSV-1 query accession and recovery across the family.")
-    r.table(annot, "What the annotation text alone would have given: viruses carrying a protein "
+    r.table(annot, "Result of using the annotation text alone. Viruses with a protein "
             "named exactly like the HSV-1 query, per marker.", collapsed=True)
 
     r.h2("Supermatrix")
     missing_pct = smat["pct_missing"].median() if len(smat) else 0
     complete = int((smat["n_markers"] == len(markers)).sum()) if len(smat) else 0
     r.md(f"""
-        Each marker was aligned with MAFFT (`--auto`) and trimmed with trimAl
-        (`-gt {config['alignment']['gap_threshold']}`), then the {len(markers)} trimmed alignments
-        were concatenated into a supermatrix of **{n_tips} viruses × {n_cols:,} columns** with one
-        partition per gene. A virus entered the matrix with at least
-        {config['supermatrix']['min_markers']} of the {len(markers)} markers;
-        **{complete} viruses have all {len(markers)}**, and the median share of missing data per
-        virus is {missing_pct:.1f}%. The {len(presence) - n_tips} viruses that fell below the
-        threshold are mostly partial RefSeq entries whose genomes do not cover the core gene set.
+        The supermatrix has **{n_tips} viruses × {n_cols:,} columns**, with one partition per gene.
+
+        * MAFFT aligned each marker with `--auto`.
+        * trimAl trimmed the alignments with `-gt {config['alignment']['gap_threshold']}`.
+        * A virus needed at least {config['supermatrix']['min_markers']} of the {len(markers)} markers to enter.
+        * **{complete} viruses have all {len(markers)}.**
+        * The median share of missing data per virus is {missing_pct:.1f}%.
+        * {len(presence) - n_tips} viruses fell below the threshold. Most are partial RefSeq entries.
+          Their genomes do not cover the core gene set.
     """)
     r.table(smat, "Supermatrix composition per virus.", collapsed=True, max_rows=len(smat))
 
     r.h2("Maximum likelihood tree")
     r.md(f"""
-        IQ-TREE 2 was run on the partitioned supermatrix with `{config['tree']['model']}` per
-        partition, {config['tree']['ufboot']} ultrafast bootstrap replicates and
-        {config['tree']['alrt']} SH-aLRT replicates (seed {config['seed']}).
-        {('Reported ' + loglk.lower() + '.') if loglk else ''}
-        The tree below is midpoint-rooted for display only: with no outgroup outside the family,
-        the root position within Orthoherpesviridae is not identified by these data. The monophyly
-        tests in the next section are therefore run on bipartitions, which do not depend on rooting.
+        IQ-TREE 2 ran on the partitioned supermatrix.
+
+        * Model: `{config['tree']['model']}` per partition.
+        * Support: {config['tree']['ufboot']} ultrafast bootstrap and {config['tree']['alrt']} SH-aLRT replicates.
+        * Seed: {config['seed']}.
+        {('* Reported ' + loglk.lower() + '.') if loglk else ''}
+
+        The tree is midpoint-rooted for display only. There is no outgroup outside the family.
+        These data therefore do not identify the root within Orthoherpesviridae.
+        The monophyly tests use bipartitions, which do not depend on rooting.
     """)
     r.figure(f"{P}/tree_subfamily.png",
-             "Maximum likelihood tree of the core gene supermatrix. Branches and tip labels are "
-             "coloured by ICTV subfamily; dots mark branches with ultrafast bootstrap ≥ 95%. The "
-             "five human herpesviruses linked to cognitive decline in ageing are called out on the "
-             "right.")
+             "Maximum likelihood tree of the core gene supermatrix. Colours show the ICTV "
+             "subfamily. Dots mark branches with ultrafast bootstrap ≥ 95%. The right side names "
+             "the five human herpesviruses linked to cognitive decline in ageing.")
 
     r.h2("Does the tree agree with the ICTV taxonomy?")
     r.md(f"""
-        A group is counted as monophyletic when its members are exactly the leaf set on one side of
-        some branch of the tree. Groups with a single sampled virus are trivially consistent and are
-        reported separately rather than counted as successes.
+        A group is monophyletic when its members are exactly the leaves on one side of a branch.
+        Groups with a single sampled virus are trivially consistent.
+        They are reported separately and not counted as successes.
     """)
     r.h3("Subfamilies")
     r.table(sub.drop(columns=["rank"]), "Monophyly of the three subfamilies, with SH-aLRT and "
@@ -229,48 +236,52 @@ def main(config_path, out_html, out_versions):
             shown = "; ".join(intruders[:8]) + (f" (+{len(intruders) - 8} more)"
                                                 if len(intruders) > 8 else "")
             r.md(f"""
-                > **{row['taxon']}** is not recovered as a clade: the smallest clade containing its
-                > {row['n_taxa']} viruses holds {row['smallest_clade_size']} tips, with
-                > {row['n_intruders']} intruder(s): {shown}.
+                > **{row['taxon']}** is not recovered as a clade. Its {row['n_taxa']} viruses sit in a clade of
+                > {row['smallest_clade_size']} tips. Intruders: {row['n_intruders']}. They are {shown}.
             """)
     else:
         r.md("> All three subfamilies are recovered as clades, each with maximal support. The "
-             "alpha/beta/gamma split, proposed on biological grounds long before genome sequencing, "
-             "is reproduced by the core gene phylogeny.")
+             "core gene phylogeny reproduces the alpha/beta/gamma split. That split was proposed "
+             "on biological grounds, long before genome sequencing.")
 
     r.h3("Genera")
     r.md(f"""
-        Of the {len(gen)} genera in the sample, {len(gen_test)} contain two or more viruses and can
-        be tested: **{len(gen_ok)} are monophyletic** and
-        {plural(len(gen_bad), 'genus', 'genera')} not.
+        {len(gen_test)} of the {len(gen)} genera contain two or more viruses and can be tested.
+
+        * **{len(gen_ok)} are monophyletic.**
+        * {plural(len(gen_bad), 'genus', 'genera')} not.
     """)
     if len(gen_bad):
         r.table(gen_bad.drop(columns=["rank"]),
-                "Genera that are not recovered as clades, with the intruding viruses. These are the "
-                "places where the sequence data and the current genus boundaries disagree — either "
-                "because the genus is defined on biology rather than phylogeny, or because the "
-                "sampling in RefSeq is uneven.")
+                "Genera that are not recovered as clades, with the intruding viruses. Here the "
+                "sequence data and the current genus boundaries disagree. Two explanations are "
+                "possible. The genus may be defined on biology. RefSeq sampling may be uneven.")
     r.table(gen.drop(columns=["rank"]), "All genera.", collapsed=True, max_rows=len(gen))
 
     r.h2("The human herpesviruses linked to cognitive decline in ageing")
     r.md(f"""
-        Of the {len(humans)} human-derived viruses in the tree, {len(highlighted)} carry a
-        published association with cognitive decline or dementia in ageing. They do **not** form a
-        clade — they are spread across all three subfamilies, which is the point worth taking from
-        this analysis: the phenotype that connects them is a property of persistent infection of a
-        long-lived host, not of a single viral lineage.
+        {len(highlighted)} of the {len(humans)} human-derived viruses in the tree have a published association with
+        cognitive decline or dementia in ageing. They do **not** form a clade.
+        They are spread across all three subfamilies.
 
-        - **HSV-1** (*Simplexvirus*, Alphaherpesvirinae) is the virus of the herpes–Alzheimer
-          hypothesis: latency in the trigeminal ganglion, reactivation, and the APOE-ε4 interaction.
-        - **VZV** (*Varicellovirus*, Alphaherpesvirinae), the sister lineage in the same subfamily,
-          is linked to dementia risk through zoster and vasculopathy, and the vaccination studies.
-        - **HCMV** (*Cytomegalovirus*) and **HHV-6A** (*Roseolovirus*) sit in Betaherpesvirinae,
-          the subfamily with the largest genomes; HCMV is the main driver of immunosenescence in
-          ageing cohorts.
-        - **EBV** (*Lymphocryptovirus*, Gammaherpesvirinae) is the most distant of the five.
+        **Inference:** the shared phenotype reflects persistent infection of a long-lived host.
+        It does not reflect a single viral lineage.
 
-        The table gives each virus its closest relative in this tree, which is a cleaner way to read
-        relatedness than the figure alone.
+        The links below summarise published literature. This analysis does not test them.
+
+        | Virus | Genus | Subfamily | Reported link |
+        |---|---|---|---|
+        | **HSV-1** | *Simplexvirus* | Alphaherpesvirinae | Herpes-Alzheimer hypothesis: latency in the trigeminal ganglion, reactivation, APOE-ε4 interaction |
+        | **VZV** | *Varicellovirus* | Alphaherpesvirinae | Dementia risk through zoster and vasculopathy, and the vaccination studies |
+        | **HCMV** | *Cytomegalovirus* | Betaherpesvirinae | Main driver of immunosenescence in ageing cohorts |
+        | **HHV-6A** | *Roseolovirus* | Betaherpesvirinae | See the notes in the next table |
+        | **EBV** | *Lymphocryptovirus* | Gammaherpesvirinae | See the notes in the next table |
+
+        * VZV is the sister lineage of HSV-1 in the same subfamily.
+        * Betaherpesvirinae have the largest genomes.
+        * EBV is the most distant of the five.
+
+        The next table gives the closest relative of each virus in this tree.
     """)
     cols = ["organism", "subfamily", "genus", "genome_length", "closest_relative_in_tree",
             "cognitive_decline_note"]
@@ -279,22 +290,20 @@ def main(config_path, out_html, out_versions):
                     "closest_relative_in_tree"]],
             "All human-derived viruses in the tree.", collapsed=True, max_rows=len(humans))
 
-    r.h2("Limits")
+    r.h2("Limitations")
     r.md(f"""
-        - **One genome per virus.** RefSeq gives a clean taxonomic sample, but it says nothing about
-          variation inside a species; the HSV-1 tip here stands for strain 17, not for the
-          {'197'} complete HSV-1 genomes available in NCBI Virus.
-        - **Eight genes, not whole genomes.** Core genes are what can be aligned across 400 million
-          years of divergence. Gene content, gene order and the large subfamily-specific gene
-          families carry further signal that this matrix ignores.
-        - **No root.** Without an outgroup (the fish and amphibian herpesviruses of
-          *Alloherpesviridae* are too divergent for these alignments), the root inside the family is
-          not identified, and the deepest relationships among the three subfamilies should be read
-          as unresolved rather than as drawn.
+        - **One genome per virus.** RefSeq gives a clean taxonomic sample. It says nothing about variation
+          inside a species. The HSV-1 tip stands for strain 17 only.
+          NCBI Virus has {'197'} complete HSV-1 genomes.
+        - **Eight genes, not whole genomes.** Core genes can be aligned across the whole family.
+          Gene content, gene order and subfamily-specific gene families carry more signal.
+          This matrix ignores them.
+        - **No root.** There is no outgroup. *Alloherpesviridae*, the fish and amphibian herpesviruses,
+          are too divergent for these alignments. The root inside the family is not identified.
+          Read the deepest relationships among the three subfamilies as unresolved.
         - **No dating.** Branch lengths are substitutions per site, not time.
-        - **Association, not causation.** The notes on cognitive decline summarise the
-          epidemiological and neuropathological literature on these viruses; nothing in this
-          phylogeny tests them.
+        - **Association, not causation.** The notes on cognitive decline summarise epidemiological and
+          neuropathological literature. Nothing in this phylogeny tests them.
     """)
 
     r.appendix(
@@ -306,13 +315,13 @@ def main(config_path, out_html, out_versions):
             (f"{R}/supermatrix_stats.csv", "markers and missing data per virus in the supermatrix"),
             (f"{prefix}.treefile", "maximum likelihood tree with SH-aLRT / UFBoot labels"),
             (f"{prefix}.contree", "bootstrap consensus tree"),
-            (f"{prefix}.iqtree", "IQ-TREE run report (model fit, likelihood, tests)"),
+            (f"{prefix}.iqtree", "IQ-TREE run report with model fit, likelihood and tests"),
             (f"{R}/tree/herpesviridae.rooted.nwk", "midpoint-rooted tree used for the figure"),
             (f"{R}/monophyly_subfamily.csv", "monophyly test per subfamily"),
             (f"{R}/monophyly_genus.csv", "monophyly test per genus"),
             (f"{R}/human_herpesviruses.csv", "human-derived viruses, with closest relative in the tree"),
             (f"{R}/taxonomy_summary.csv", "headline counts used in this report"),
-            (f"{P}/", "figures (PNG + PDF)"),
+            (f"{P}/", "figures, PNG and PDF"),
             (f"{REP}/report.html", "this report"),
         ],
         env_files=[f"envs/{n}.yaml" for n in
