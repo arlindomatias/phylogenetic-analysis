@@ -23,5 +23,3 @@ tmp/
 # IQ-TREE checkpoint (binary, only used to resume a run)
 *.ckp.gz
 
-# Claude Code notes
-CLAUDE*
